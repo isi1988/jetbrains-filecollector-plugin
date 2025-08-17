@@ -1,0 +1,68 @@
+<idea-plugin>
+  <id>uk.team21.filecollect</id>
+  <name>FileCollector Tools</name>
+  <vendor email="s.ivanov@team21.uk" url="https://team21.uk">Team21</vendor>
+  <description><![CDATA[
+    <h3>FileCollector Tools - Efficient Project File Management</h3>
+    
+    <p><strong>Collect and organize your project files effortlessly!</strong></p>
+    
+    <p>FileCollector Tools is a powerful IntelliJ IDEA plugin that helps developers quickly gather, 
+    filter, and export project files for documentation, code reviews, or AI assistance.</p>
+    
+    <h4>Key Features:</h4>
+    <ul>
+      <li><strong>Smart File Filtering:</strong> Filter files by extensions with intelligent suggestions based on your project</li>
+      <li><strong>Advanced Folder Exclusion:</strong> Interactive tree view to exclude common folders like build/, node_modules/, .git/, etc.</li>
+      <li><strong>Multiple Export Modes:</strong>
+        <ul>
+          <li>Combine all files into a single .txt file with optional file path headers</li>
+          <li>Copy selected files to a destination folder</li>
+        </ul>
+      </li>
+      <li><strong>Clipboard Integration:</strong> Instantly copy file contents or multiple files to clipboard</li>
+      <li><strong>Visual File Selection:</strong> Browse and select specific files from filtered results</li>
+      <li><strong>Keyboard Shortcuts:</strong> Quick access via Ctrl+Shift+C (Cmd+Shift+C on macOS)</li>
+    </ul>
+    
+    <h4>Perfect for:</h4>
+    <ul>
+      <li>📝 Preparing code for AI assistants (ChatGPT, Claude, etc.)</li>
+      <li>📋 Creating documentation with code examples</li>
+      <li>🔍 Code reviews and audits</li>
+      <li>📤 Sharing project snippets with team members</li>
+      <li>📊 Generating project overviews</li>
+    </ul>
+    
+    <h4>How to use:</h4>
+    <ol>
+      <li>Open the plugin via <strong>Tools → File Collector</strong> or use <strong>Ctrl+Shift+C</strong></li>
+      <li>Select file extensions you want to include</li>
+      <li>Choose folders to exclude from scanning</li>
+      <li>Click "Scan" to find matching files</li>
+      <li>Select specific files or use "Select all"</li>
+      <li>Choose your export mode and copy to clipboard or save to file</li>
+    </ol>
+    
+    <p><em>Streamline your development workflow with FileCollector Tools!</em></p>
+  ]]></description>
+
+  <depends>com.intellij.modules.platform</depends>
+
+  <extensions defaultExtensionNs="com.intellij">
+    <!-- Для Notifications.kt -->
+    <notificationGroup id="FileCollector" displayType="BALLOON"/>
+  </extensions>
+
+  <actions>
+    <action id="uk.team21.filecollect.collect"
+            class="uk.team21.filecollect.CollectFilesAction"
+            text="File Collector"
+            description="Open File Collector dialog window">
+      <add-to-group group-id="ToolsMenu" anchor="last" />
+      <keyboard-shortcut first-keystroke="control shift C" keymap="$default"/>
+      <keyboard-shortcut first-keystroke="meta shift C" keymap="Mac OS X" replace-all="true"/>
+      <keyboard-shortcut first-keystroke="meta shift C" keymap="Mac OS X 10.5+" replace-all="true"/>
+    </action>
+  </actions>
+</idea-plugin>
